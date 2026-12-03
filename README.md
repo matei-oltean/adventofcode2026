@@ -14,7 +14,7 @@ To create a new package:
 cargo new dayx
 ```
 
-`day_x` should be added to the `members` list of the root `Cargo.toml` file.
+`dayx` should be added to the `members` list of the root `Cargo.toml` file.
 
 ### Running the solutions
 
