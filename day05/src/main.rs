@@ -76,12 +76,14 @@ fn get_new_presses(
 fn get_possible_presses(cur: &[Vec<u32>], operations: &[Vec<char>], obtained: &mut HashSet<u32>) {
     let mut step_cur = Vec::new();
     for op in operations {
-        for c in cur {
+        step_cur.extend(cur.iter().filter_map(|c| {
             let new = get_next(c, op);
             if new.len() <= 4 && obtained.insert(convert_to_int(&new)) {
-                step_cur.push(new);
+                Some(new)
+            } else {
+                None
             }
-        }
+        }));
     }
 
     if !step_cur.is_empty() {
